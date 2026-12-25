@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>和同学一起拔白菜_冬日校园劳动_田间收获体验</title>
+<meta name="description" content="和同学一起拔白菜，冬日里走进田间体验真实劳动：从认识白菜、学会拔菜技巧到分工搬运、共做腌菜，记录校园劳动实践中的合作与成长。">
+<meta name="keywords" content="和同学一起拔白菜,校园劳动,拔白菜技巧,冬储白菜,田间劳动体验">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://example.com/baicai-harvest">
+<meta property="og:title" content="和同学一起拔白菜_冬日校园劳动_田间收获体验">
+<meta property="og:description" content="和同学一起拔白菜，从田间到餐桌，一次真实可感的冬日劳动实践。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "白菜田",
+      "alternateName": "和同学一起拔白菜",
+      "description": "围绕和同学一起拔白菜的冬日劳动实践，提供拔白菜方法、工具准备、分工协作与冬储腌制的经验分享。",
+      "url": "https://example.com/baicai-harvest"
+    },
+    {
+      "@type": "WebSite",
+      "name": "白菜田｜和同学一起拔白菜",
+      "url": "https://example.com/baicai-harvest",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-24"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "拔白菜时怎样用力才不伤菜帮？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先左右轻微晃动，让根部的土松开，再顺着斜向上的方向轻提，握住菜帮基部而不是叶尖，避免把菜叶撕断。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "和同学一起拔白菜需要准备哪些工具？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "小铲、手套、麻绳、筐或编织袋、旧报纸、剪刀和一双不怕脏的鞋，是最实用的组合。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --green:#1f6b4a;
+    --green-deep:#12472f;
+    --green-soft:#e3f1ea;
+    --leaf:#6fb389;
+    --accent:#e8a13a;
+    --ink:#1d2b26;
+    --gray:#5c6b64;
+    --line:#d7e3dc;
+    --bg:#f5f9f7;
+    --white:#ffffff;
+    --radius:14px;
+    --shadow:0 8px 24px rgba(18,71,47,.09);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.8;
+    font-size:1rem;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--green);text-decoration:none;}
+  a:hover,a:focus-visible{text-decoration:underline;}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
+  h1,h2,h3{line-height:1.35;margin:0 0 .6em;font-weight:700;}
+  h2{font-size:1.6rem;}
+  h3{font-size:1.12rem;}
+  p{margin:0 0 1em;color:var(--gray);}
+  .wrap{width:min(1120px,92%);margin-inline:auto;}
+
+  /* 顶部进度条 */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:99;transition:width .1s linear;}
+
+  /* 头部 */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+  .logo{font-size:1.22rem;font-weight:800;color:var(--green-deep);letter-spacing:.5px;display:flex;align-items:center;gap:.45rem;}
+  .logo .dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--accent);display:inline-block;}
+  nav.main ul{list-style:none;display:flex;gap:1.4rem;margin:0;padding:0;}
+  nav.main a{color:var(--ink);font-size:.95rem;padding:.25rem 0;border-bottom:2px solid transparent;}
+  nav.main a:hover,nav.main a.active{color:var(--green);border-bottom-color:var(--green);text-decoration:none;}
+  .menu-btn{display:none;background:var(--green-soft);border:none;color:var(--green-deep);
+    font-size:1rem;padding:.45rem .8rem;border-radius:8px;cursor:pointer;}
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(150deg,var(--green-deep),var(--green) 62%,#2b8a5f);
+    color:#eaf6ef;
+    padding:4.2rem 0 3.6rem;
+    position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:auto -10% -40% auto;width:60vw;height:60vw;
+    background:radial-gradient(circle,rgba(232,161,58,.22),transparent 62%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;position:relative;z-index:1;}
+  .hero h1{font-size:clamp(1.7rem,3.6vw,2.6rem);color:#fff;}
+  .hero h1 span{color:#ffd68a;}
+  .hero p{color:#d6ebe0;font-size:1.02rem;max-width:34rem;}
+  .badges{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem;}
+  .badge{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+    padding:.32rem .8rem;border-radius:999px;font-size:.85rem;color:#f2fbf6;}
+  .btn-row{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem;}
+  .btn{
+    display:inline-block;padding:.7rem 1.5rem;border-radius:999px;font-weight:600;
+    border:1px solid transparent;cursor:pointer;font-size:.95rem;transition:.22s;
+  }
+  .btn-primary{background:var(--accent);color:#3a2508;}
+  .btn-primary:hover{background:#f5b455;transform:translateY(-2px);text-decoration:none;}
+  .btn-ghost{border-color:rgba(255,255,255,.5);color:#fff;}
+  .btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none;}
+  .hero figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.26);}
+  .hero figure img{aspect-ratio:4/3;object-fit:cover;}
+
+  /* Section 通用 */
+  section{padding:3.6rem 0;}
+  .sec-head{max-width:46rem;margin-bottom:1.8rem;}
+  .eyebrow{display:inline-block;font-size:.78rem;letter-spacing:2px;color:var(--green);
+    background:var(--green-soft);padding:.28rem .75rem;border-radius:999px;margin-bottom:.7rem;font-weight:600;}
+  .alt{background:var(--white);}
+
+  /* 流程卡片 */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.1rem;}
+  .step{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.3rem;transition:.25s;position:relative;
+  }
+  .step:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--leaf);}
+  .step .num{font-size:1.6rem;font-weight:800;color:var(--leaf);line-height:1;}
+  .step p{margin:.5rem 0 0;font-size:.94rem;}
+
+  /* 图文信息流 */
+  .feature{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;}
+  .feature.reverse .txt{order:2;}
+  .feature figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+  .feature img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s;}
+  .feature figure:hover img{transform:scale(1.04);}
+  .list-check{list-style:none;padding:0;margin:1rem 0 0;}
+  .list-check li{position:relative;padding-left:1.6rem;margin-bottom:.55rem;color:var(--gray);font-size:.95rem;}
+  .list-check li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800;}
+
+  /* 筛选芯片 */
+  .chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.5rem;}
+  .chip{
+    background:var(--white);border:1px solid var(--line);color:var(--gray);
+    padding:.4rem 1rem;border-radius:999px;font-size:.9rem;cursor:pointer;transition:.2s;
+  }
+  .chip:hover{border-color:var(--leaf);color:var(--green);}
+  .chip[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;}
+
+  /* 卡片网格 */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.2rem;}
+  .card{
+    background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;transition:.25s;
+  }
+  .card:hover{box-shadow:var(--shadow);transform:translateY(-3px);}
+  .card img{aspect-ratio:16/10;object-fit:cover;}
+  .card-body{padding:1.05rem 1.15rem 1.2rem;display:flex;flex-direction:column;flex:1;}
+  .card .tag{font-size:.75rem;color:var(--green);font-weight:600;margin-bottom:.3rem;}
+  .card h3{margin-bottom:.4rem;font-size:1.05rem;}
+  .card p{font-size:.92rem;flex:1;}
+  .card-actions{display:flex;align-items:center;gap:.6rem;margin-top:.6rem;border-top:1px dashed var(--line);padding-top:.75rem;}
+  .icon-btn{
+    background:var(--green-soft);border:none;color:var(--green-deep);border-radius:999px;
+    padding:.32rem .85rem;font-size:.82rem;cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;transition:.2s;
+  }
+  .icon-btn:hover{background:var(--leaf);color:#fff;}
+  .icon-btn.on{background:var(--accent);color:#3a2508;}
+  .card.hide{display:none;}
+
+  /* 数据条 */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1rem;text-align:center;}
+  .stat{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem .8rem;}
+  .stat b{display:block;font-size:1.8rem;color:var(--green);line-height:1.2;}
+  .stat span{font-size:.85rem;color:var(--gray);}
+
+  /* FAQ */
+  .faq{border-top:1px solid var(--line);}
+  .faq details{border-bottom:1px solid var(--line);}
+  .faq summary{
+    cursor:pointer;list-style:none;padding:1.05rem .2rem;font-weight:600;color:var(--ink);
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:1rem;
+  }
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:"+";color:var(--green);font-size:1.3rem;line-height:1;transition:.2s;}
+  .faq details[open] summary::after{content:"–";}
+  .faq details p{padding:0 .2rem 1.1rem;margin:0;font-size:.94rem;}
+
+  /* 结尾 CTA */
+  .cta{background:linear-gradient(140deg,#eef7f1,#dcefe5);border-top:1px solid var(--line);}
+  .cta-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem;
+    background:var(--white);border-radius:var(--radius);padding:1.9rem;box-shadow:var(--shadow);}
+  .cta-box h2{margin-bottom:.3rem;}
+
+  /* footer */
+  footer.site{background:var(--green-deep);color:#c9e2d5;padding:2.6rem 0 1.6rem;font-size:.9rem;}
+  footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem;}
+  footer.site h3{color:#fff;font-size:1rem;}
+  footer.site a{color:#c9e2d5;}
+  footer.site a:hover{color:#ffd68a;}
+  footer.site p{color:#a8c9b7;font-size:.88rem;}
+  footer .copy{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;text-align:center;color:#9dbfab;font-size:.83rem;}
+
+  /* Toast & 弹窗 */
+  #toast{
+    position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+    background:var(--green-deep);color:#fff;padding:.65rem 1.3rem;border-radius:999px;
+    font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:100;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0);}
+
+  .modal{
+    position:fixed;inset:0;background:rgba(18,71,47,.55);display:none;
+    align-items:center;justify-content:center;padding:1.2rem;z-index:80;
+  }
+  .modal.open{display:flex;}
+  .modal-inner{
+    background:#fff;border-radius:var(--radius);max-width:32rem;width:100%;padding:1.7rem;
+    box-shadow:0 24px 60px rgba(0,0,0,.3);max-height:86vh;overflow:auto;
+  }
+  .modal-inner h3{margin-top:0;}
+  .modal-inner label{display:block;font-size:.9rem;margin:.9rem 0 .3rem;color:var(--ink);}
+  .modal-inner input,.modal-inner textarea{
+    width:100%;border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem;
+    font:inherit;font-size:.95rem;color:var(--ink);
+  }
+  .modal-inner textarea{min-height:5rem;resize:vertical;}
+  .modal-foot{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1.2rem;}
+  .btn-soft{background:var(--green-soft);color:var(--green-deep);}
+
+  /* 回到顶部 */
+  #top{
+    position:fixed;right:1.2rem;bottom:1.2rem;width:2.8rem;height:2.8rem;border-radius:50%;
+    background:var(--green);color:#fff;border:none;font-size:1.1rem;cursor:pointer;
+    box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:60;
+  }
+  #top.show{opacity:1;pointer-events:auto;}
+  #top:hover{background:var(--green-deep);}
+
+  /* 响应式 */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero{padding:3.2rem 0;}
+    footer.site .cols{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:768px){
+    body{font-size:.97rem;}
+    h2{font-size:1.35rem;}
+    .menu-btn{display:inline-block;}
+    nav.main{
+      position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+      display:none;box-shadow:var(--shadow);
+    }
+    nav.main.open{display:block;}
+    nav.main ul{flex-direction:column;gap:0;padding:.4rem 5%;}
+    nav.main li{border-bottom:1px solid var(--line);}
+    nav.main a{display:block;padding:.8rem 0;}
+    .feature{grid-template-columns:1fr;}
+    .feature.reverse .txt{order:0;}
+    section{padding:2.6rem 0;}
+    footer.site .cols{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;animation:none !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="site">
+  <div class="wrap bar">
+    <div class="logo"><span class="dot"></span>白菜田</div>
+    <nav class="main" id="nav" aria-label="主导航">
+      <ul>
+        <li><a href="#harvest">收获现场</a></li>
+        <li><a href="#steps">拔菜技巧</a></li>
+        <li><a href="#notes">主题记录</a></li>
+        <li><a href="#faq">常见疑问</a></li>
+        <li><a href="#join">加入进来</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">菜单</button>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="harvest">
+    <div class="wrap hero-grid">
+      <div class="txt">
+        <h1>和同学一起<span>拔白菜</span></h1>
+        <p>冬日的菜地覆着一层薄霜，白菜帮子紧实、叶片还带着青。和同学一起拔白菜，是把课本里的“劳动”还原成手心的泥、脊背的热，也是把一整个秋天攒下来的耐心，亲手收进筐里。</p>
+        <div class="badges">
+          <span class="badge">霜后采收</span>
+          <span class="badge">分工协作</span>
+          <span class="badge">冬储腌菜</span>
+          <span class="badge">田间课堂</span>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#steps">看拔菜技巧</a>
+          <a class="btn btn-ghost" href="#notes">翻主题记录</a>
+        </div>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=900&q=70" alt="同学们在冬日菜地里弯腰拔白菜，筐里堆满收获的白菜">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 收获现场 -->
+  <section class="alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">收获现场</span>
+        <h2>为什么和同学一起拔白菜，总比一个人更有劲</h2>
+        <p>拔白菜看起来是个体力活，真正动手才知道它是门讲究配合的手艺：谁负责松土、谁负责扶住菜帮、谁在后面接应，节奏一乱，好好的白菜就容易断叶。同学们把一条田垄分成六段，两个人一组，一组一垄，边拔边把菜根朝外码整齐，一上午下来，地头堆起的白菜像一排排小姑娘的白裙子。</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>4℃</b><span>霜后采收的理想气温</span></div>
+        <div class="stat"><b>8 斤</b><span>一棵成熟白菜的常见重量</span></div>
+        <div class="stat"><b>6 组</b><span>一条田垄的分工建议</span></div>
+        <div class="stat"><b>15 天</b><span>晾晒后可入窖冬储</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 拔菜技巧 -->
+  <section id="steps">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">拔菜技巧</span>
+        <h2>和同学一起拔白菜的五个关键动作</h2>
+        <p>老师傅常说，白菜是“请”出来的，不是“拽”出来的。手上有分寸，菜才有完整的根和紧实的菜心。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="num">01</div>
+          <h3>先看再动手</h3>
+          <p>观察菜头是否抱心紧实、外叶是否自然发黄。外叶松散、菜心空泡的留着再长几天，别急着拔。</p>
+        </article>
+        <article class="step">
+          <div class="num">02</div>
+          <h3>松动根部土壤</h3>
+          <p>用小铲沿着根部斜插一圈，把土层撬松。土一松，白菜自己就往上浮，比硬拼力气省得多。</p>
+        </article>
+        <article class="step">
+          <div class="num">03</div>
+          <h3>左右轻晃后上提</h3>
+          <p>双手握住菜帮基部，左右各晃两下，再顺着斜上方轻提。动作要慢，听见轻微的“啵”声就是脱土了。</p>
+        </article>
+        <article class="step">
+          <div class="num">04</div>
+          <h3>倒放抖土晾晒</h3>
+          <p>根部朝上倒放在地头，让日照把湿土晒干，也顺便蒸发外叶的水分，这一步决定了冬储能放多久。</p>
+        </article>
+        <article class="step">
+          <div class="num">05</div>
+          <h3>码筐不压菜心</h3>
+          <p>码放时菜根朝外、菜心朝内，一层不超过三棵，中间留空隙通风，筐边垫上旧报纸防磕碰。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 图文：分工与合作 -->
+  <section class="alt">
+    <div class="wrap feature reverse">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=70" alt="冬日田垄上整齐倒放晾晒的白菜，菜根朝向阳光">
+      </figure>
+      <div class="txt">
+        <span class="eyebrow">分工协作</span>
+        <h2>三个人一组，把田垄拔成一条流水线</h2>
+        <p>和同学一起拔白菜，最怕的是一群人挤在一处各干各的。有效的做法是把一垄地拆成三段流水线：前段松土，中段起菜，后段码放与清叶。前段的人把小铲斜着插进土里，中段的人弯腰轻提，后段的人顺手剪掉泥多的老叶，筐满即走，节奏稳而不乱。</p>
+        <ul class="list-check">
+          <li>松土与起菜之间隔开一步，避免互相碰撞</li>
+          <li>每十分钟换一次位置，弯腰与站立交替，减少疲劳</li>
+          <li>泥多的老叶就地剪除，回田做堆肥，不带走泥沙</li>
+          <li>遇到断叶的“伤员”单独放一筐，优先腌作酸菜</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 主题记录：可筛选卡片 -->
+  <section id="notes">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">主题记录</span>
+        <h2>把一地白菜写成可翻看的记录</h2>
+        <p>每一次田间劳动都是一段小故事。下面按主题整理了几个片段，可以点标签筛选查看。</p>
+      </div>
+
+      <div class="chips" role="group" aria-label="主题筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="method" aria-pressed="false">采收方法</button>
+        <button class="chip" data-filter="store" aria-pressed="false">冬储腌菜</button>
+        <button class="chip" data-filter="story" aria-pressed="false">田间故事</button>
+        <button class="chip" data-filter="tool" aria-pressed="false">工具准备</button>
+      </div>
+
+      <div class="cards" id="cardList">
+        <article class="card" data-cat="method">
+          <img src="https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=700&q=70" alt="戴手套的同学用小铲撬松白菜根部周围的泥土">
+          <div class="card-body">
+            <div class="tag">采收方法</div>
+            <h3>小铲一寸，力省一半</h3>
+            <p>不用铲子的传统拔法只适合松软沙土，遇到板结地块，硬拽十有八九伤根断帮。一把窄口小铲沿根部斜插，是最被低估的省力细节。</p>
+            <div class="card-actions">
+              <button class="icon-btn like" data-count="12">👍 <span>12</span></button>
+              <button class="icon-btn fav">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="store">
+          <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=70" alt="成排码放的白菜等待晾晒风干后入窖冬储">
+          <div class="card-body">
+            <div class="tag">冬储腌菜</div>
+            <h3>晾三天，存一冬</h3>
+            <p>采收当天不急着入窖。倒放晾晒三天，外叶柔韧、菜心水分稳定，冬储才不会发热烂心；断叶的部分切条焯水，压上石头就是酸菜。</p>
+            <div class="card-actions">
+              <button class="icon-btn like" data-count="9">👍 <span>9</span></button>
+              <button class="icon-btn fav">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="story">
+          <img src="https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?auto=format&fit=crop&w=700&q=70" alt="同学们抬着满筐的白菜沿田埂走回地头">
+          <div class="card-body">
+            <div class="tag">田间故事</div>
+            <h3>抬筐的两个人</h3>
+            <p>满筐白菜比想象的重得多。两个同学一人提一端，走三步换一次手，互相喊着“抬高一点”，那段田埂成了整个上午最热闹的地方。</p>
+            <div class="card-actions">
+              <button class="icon-btn like" data-count="15">👍 <span>15</span></button>
+              <button class="icon-btn fav">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="tool">
+          <img src="https://images.unsplash.com/photo-1590859808308-3d2d9c515b1a?auto=format&fit=crop&w=700&q=70" alt="摆放在地头的一排劳动工具，包括小铲、手套和麻绳">
+          <div class="card-body">
+            <div class="tag">工具准备</div>
+            <h3>六件必带的家什</h3>
+            <p>小铲、厚手套、麻绳、编织筐、旧报纸和一把剪叶的剪刀。东西不多，但每一样都对应着一个会让你空手而归的小麻烦。</p>
+            <div class="card-actions">
+              <button class="icon-btn like" data-count="7">👍 <span>7</span></button>
+              <button class="icon-btn fav">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="method">
+          <img src="https://images.unsplash.com/photo-1508615039623-a25605d2b022?auto=format&fit=crop&w=700&q=70" alt="菜地里一排成熟的冬储大白菜，菜帮紧实叶片青绿">
+          <div class="card-body">
+            <div class="tag">采收方法</div>
+            <h3>霜后三天最合适</h3>
+            <p>霜打之后白菜的糖分往上走，口感更甜。但采收要赶在彻底冻透之前，一般在霜后三到五天内完成，否则菜帮易冻伤发水。</p>
+            <div class="card-actions">
+              <button class="icon-btn like" data-count="11">👍 <span>11</span></button>
+              <button class="icon-btn fav">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="story">
+          <img src="https://images.unsplash.com/photo-1471193945509-9ad0617afabf?auto=format&fit=crop&w=700&q=70" alt="冬日阳光下同学们在地头围坐整理刚拔下的白菜">
+          <div class="card-body">
+            <div class="tag">田间故事</div>
+            <h3>被老师表扬的断叶</h3>
+            <p>第一次拔菜总有人把外层叶子扯下来，老师没有批评，只说这些断叶正好用来演示怎么腌酸菜。于是那堆“不完美”成了全场最香的一课。</p>
+            <div class="card-actions">
+              <button class="icon-btn like" data-count="18">👍 <span>18</span></button>
+              <button class="icon-btn fav">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="alt" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">常见疑问</span>
+        <h2>和同学一起拔白菜时最常被问到的问题</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>拔白菜时怎样用力才不伤菜帮？</summary>
+          <p>关键是“先松再提”。用小铲把根部周围土层撬松，双手握住菜帮基部左右轻晃两下，再顺着斜上方慢慢抬起。全程不要抓叶尖，也不要突然发力，出现“啵”的一声说明已经完全脱土。</p>
+        </details>
+        <details>
+          <summary>和同学一起拔白菜需要准备哪些工具？</summary>
+          <p>小铲、厚手套、麻绳、筐或编织袋、旧报纸、剪刀和一双不怕脏的鞋，是最实用的组合。筐底垫报纸能减少磕碰，麻绳用来捆扎已经选好的留种株或送人的整齐菜棵。</p>
+        </details>
+        <details>
+          <summary>拔下来的白菜为什么要倒放晾晒？</summary>
+          <p>倒放能让根部泥土自然脱落，同时让外叶的水分均匀蒸发，菜帮会更柔韧。晾晒三到五天后再入窖或堆码，冬储期间不容易发热、烂心。</p>
+        </details>
+        <details>
+          <summary>遇到断叶、散心的白菜怎么处理？</summary>
+          <p>断叶和散心的菜不适合长期冬储，但非常适合当天处理成酸菜或炖菜。切条、焯水、压石发酵，十几天后就能吃。别因为不完美就丢掉，那是最快能见到成果的一部分。</p>
+        </details>
+        <details>
+          <summary>几个人一起干活，怎样分工效率最高？</summary>
+          <p>建议三人一组、一条垄分三段：前段松土、中段起菜、后段清叶码筐，每十分钟轮换一次位置。这样既能避免弯腰过度，也能让节奏连续，一上午可以完成比预想更多的田垄。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="join">
+    <div class="wrap">
+      <div class="cta-box">
+        <div>
+          <h2>把这一季的白菜，收进记忆里</h2>
+          <p>留下一段属于你的田间记录，或者把这份拔白菜经验分享给准备出发的同学。</p>
+        </div>
+        <div class="btn-row" style="margin-top:0">
+          <button class="btn btn-primary" id="openJoin">写下我的记录</button>
+          <button class="btn btn-soft" id="copyLink">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap cols">
+    <div>
+      <h3>白菜田</h3>
+      <p>以“和同学一起拔白菜”为主题的冬日劳动实践记录，分享拔白菜技巧、采收时机、工具准备与冬储腌菜经验。</p>
+    </div>
+    <div>
+      <h3>页面导航</h3>
+      <p><a href="#harvest">收获现场</a><br><a href="#steps">拔菜技巧</a><br><a href="#notes">主题记录</a><br><a href="#faq">常见疑问</a></p>
+    </div>
+    <div>
+      <h3>相关主题</h3>
+      <p>霜后采收 · 田垄分工 · 白菜晾晒 · 冬储入窖 · 酸菜腌制 · 劳动课堂</p>
+    </div>
+  </div>
+  <div class="copy wrap">© 2026 白菜田 · 和同学一起拔白菜 · 更新于 2026 年 12 月 24 日</div>
+</footer>
+
+<button id="top" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- 投稿弹窗 -->
+<div class="modal" id="joinModal" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
+  <div class="modal-inner">
+    <h3 id="joinTitle">写下你的拔白菜记录</h3>
+    <p style="font-size:.9rem">用几句话记下这一次和同学一起拔白菜的田间瞬间。</p>
+    <label for="jName">你的称呼</label>
+    <input id="jName" type="text" placeholder="例如：高二（3）班 小林">
+    <label for="jText">田间记录</label>
+    <textarea id="jText" placeholder="今天霜很厚，我们三个人一组，第一次知道拔白菜要先松土……"></textarea>
+    <div class="modal-foot">
+      <button class="btn btn-soft" id="closeJoin">取消</button>
+      <button class="btn btn-primary" id="submitJoin">提交记录</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* 进度条 */
+  var bar=document.getElementById('progress');
+  function onScroll(){
+    var h=document.documentElement;
+    var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100;
+    bar.style.width=p+'%';
+    document.getElementById('top').classList.toggle('show',h.scrollTop>420);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  /* 移动端导航 */
+  var menuBtn=document.getElementById('menuBtn');
+  var nav=document.getElementById('nav');
+  menuBtn.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded',open?'true':'false');
+    menuBtn.textContent=open?'关闭':'菜单';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      nav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded','false');
+      menuBtn.textContent='菜单';
+    });
+  });
+
+  /* 导航高亮 */
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  var secs=links.map(function(l){return document.querySelector(l.getAttribute('href'));});
+  window.addEventListener('scroll',function(){
+    var idx=0;
+    secs.forEach(function(s,i){
+      if(s && s.getBoundingClientRect().top<=120) idx=i;
+    });
+    links.forEach(function(l,i){l.classList.toggle('active',i===idx);});
+  },{passive:true});
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var tId;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(tId);
+    tId=setTimeout(function(){toast.classList.remove('show');},2000);
+  }
+
+  /* 筛选 */
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var cards=[].slice.call(document.querySelectorAll('#cardList .card'));
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed','true');
+      var f=chip.dataset.filter;
+      var n=0;
+      cards.forEach(function(card){
+        var ok=(f==='all'||card.dataset.cat===f);
+        card.classList.toggle('hide',!ok);
+        if(ok)n++;
+      });
+      showToast('已筛选出 '+n+' 条主题记录');
+    });
+  });
+
+  /* 点赞 & 收藏 */
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var span=btn.querySelector('span');
+      var n=parseInt(span.textContent,10);
+      if(btn.dataset.on==='1'){
+        span.textContent=n-1; btn.dataset.on='0'; btn.classList.remove('on');
+      }else{
+        span.textContent=n+1; btn.dataset.on='1'; btn.classList.add('on');
+      }
+    });
+  });
+  document.querySelectorAll('.fav').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.classList.toggle('on');
+      btn.textContent=on?'★ 已收藏':'☆ 收藏';
+      showToast(on?'已加入收藏':'已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制，快发给同学');},fallback);
+    }else{fallback();}
+    function fallback(){
+      var ta=document.createElement('textarea');
+      ta.value=url;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');showToast('链接已复制，快发给同学');}
+      catch(e){showToast('复制失败，请手动复制地址栏');}
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 投稿弹窗 */
+  var modal=document.getElementById('joinModal');
+  document.getElementById('openJoin').addEventListener('click',function(){
+    modal.classList.add('open');
+    document.getElementById('jName').focus();
+  });
+  document.getElementById('closeJoin').addEventListener('click',function(){modal.classList.remove('open');});
+  modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')modal.classList.remove('open');});
+  document.getElementById('submitJoin').addEventListener('click',function(){
+    var name=document.getElementById('jName').value.trim();
+    var text=document.getElementById('jText').value.trim();
+    if(!name||!text){showToast('请填写称呼和记录内容');return;}
+    document.getElementById('jName').value='';
+    document.getElementById('jText').value='';
+    modal.classList.remove('open');
+    showToast('记录已提交，感谢分享这季白菜');
+  });
+
+  /* 回到顶部 */
+  document.getElementById('top').addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
